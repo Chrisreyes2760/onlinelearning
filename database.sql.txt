@@ -1,0 +1,84 @@
+-- Create database
+CREATE DATABASE online_learning;
+USE online_learning;
+
+
+-- STUDENTS TABLE
+CREATE TABLE Students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    email VARCHAR(50) UNIQUE,
+    password VARCHAR(100)
+);
+
+
+-- INSTRUCTORS TABLE
+
+CREATE TABLE Instructors (
+    instructor_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    email VARCHAR(50) UNIQUE
+);
+
+
+-- COURSES TABLE
+
+CREATE TABLE Courses (
+    course_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100),
+    instructor_id INT,
+    max_students INT,
+    FOREIGN KEY (instructor_id) REFERENCES Instructors(instructor_id)
+);
+
+
+-- ENROLLMENTS TABLE
+CREATE TABLE Enrollments (
+    enrollment_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    enrollment_date DATE,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+
+CREATE TABLE Progress (
+    progress_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    completion_percentage INT,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+
+-- DATA
+
+-- Students
+INSERT INTO Students (name, email, password) VALUES
+('Chris Reyes', 'chris@email.com', '1234'),
+('Alice Brown', 'alice@email.com', 'abcd'),
+('John Smith', 'john@email.com', 'pass123');
+
+-- Instructors
+INSERT INTO Instructors (name, email) VALUES
+('Dr. Smith', 'smith@email.com'),
+('Prof. Lee', 'lee@email.com');
+
+-- Courses
+INSERT INTO Courses (title, instructor_id, max_students) VALUES
+('Database Systems', 1, 30),
+('Web Development', 2, 25);
+
+-- Enrollments
+INSERT INTO Enrollments (student_id, course_id, enrollment_date) VALUES
+(1, 1, CURDATE()),
+(2, 2, CURDATE()),
+(3, 1, CURDATE());
+
+-- Progress
+INSERT INTO Progress (student_id, course_id, completion_percentage) VALUES
+(1, 1, 60),
+(2, 2, 80),
+(3, 1, 40);
